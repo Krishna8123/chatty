@@ -1,0 +1,318 @@
+/* --- Global Reset and Body Styles --- */
+body, html {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    /* Use full height and disable centering for the app layout */
+    height: 100%;
+    margin: 0;
+    overflow: hidden; /* Prevent body scroll */
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Authentication Area Styling --- */
+/* Auth page styling is retained to center the login form */
+#auth-page {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+    /* Center the auth page */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#auth-page h2 {
+    color: #1877f2;
+    margin-bottom: 20px;
+}
+
+#loginForm, #registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#auth-page input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+#auth-page button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: #1877f2;
+    color: white;
+    transition: background-color 0.2s;
+}
+
+#auth-page button:hover {
+    background-color: #166fe5;
+}
+
+#showRegister, #hideRegister {
+    margin-top: 15px;
+    background-color: #42b72a !important; /* Green button for registration */
+}
+#showRegister:hover, #hideRegister:hover {
+    background-color: #36a420 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* --- CHAT APPLICATION LAYOUT (New Flex-based structure) --- */
+/* -------------------------------------------------------------------------- */
+
+#chat-page {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    display: block; /* Managed by the app-container below */
+}
+
+/* Full screen container for the entire application */
+#app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #ffffff; /* Main app background */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 1. Navigation Bar --- */
+#navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #1877f2; /* Facebook blue */
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+#navbar .nav-center {
+    flex-grow: 1;
+    text-align: center;
+}
+
+#navbar h1 {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+}
+
+#navbar .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#logoutButton {
+    background-color: #ff385c; /* Red logout button */
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: normal;
+    transition: background-color 0.2s;
+}
+
+#logoutButton:hover {
+    background-color: #e50027;
+}
+
+/* --- 2. Main Content Wrapper (Sidebar + Chat Area) --- */
+#content-wrapper {
+    display: flex;
+    flex-grow: 1;
+    min-height: 0; /* Ensures inner flex items can scroll correctly */
+}
+
+/* --- 2.1. Sidebar (Left Panel) --- */
+#sidebar {
+    width: 280px; /* Fixed width for desktop */
+    min-width: 240px;
+    background-color: #f7f7f7;
+    border-right: 1px solid #ddd;
+    padding: 15px;
+    overflow-y: auto;
+    flex-shrink: 0; /* Prevents sidebar from shrinking */
+
+    /* Responsive adjustment for mobile */
+    /* This will be handled by JavaScript to show/hide on small screens */
+}
+
+#sidebar h2 {
+    font-size: 18px;
+    color: #1877f2;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 8px;
+}
+
+#sidebar h3 {
+    font-size: 14px;
+    color: #666;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* Chat Item Styling */
+#private-chat-list, #group-chat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.chat-item {
+    padding: 10px 15px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-item:hover, .chat-item.active {
+    background-color: #e5f0ff; /* Light blue highlight on hover or active */
+    font-weight: 600;
+}
+
+/* --- 2.2. Main Chat Area (Right Panel) --- */
+#main-chat-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 300px; /* Ensure chat area doesn't get too narrow */
+}
+
+#chat-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+    background-color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+#active-chat-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+
+/* --- Message Display Area (Refactored) --- */
+#messageArea {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background-color: #f7f9fc; /* Very light background for chat history */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Individual Message Styling */
+.chat-message-row {
+    display: flex;
+    max-width: 80%;
+}
+
+.chat-message {
+    padding: 10px 15px;
+    border-radius: 18px;
+    word-wrap: break-word;
+    font-size: 14px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.message-me .chat-message-row {
+    align-self: flex-end;
+    margin-left: auto;
+}
+.message-me .chat-message {
+    background-color: #007bff; /* Blue for the current user */
+    color: white;
+    border-bottom-right-radius: 4px; /* Slightly different corner for own messages */
+}
+
+.message-other .chat-message-row {
+    align-self: flex-start;
+}
+.message-other .chat-message {
+    background-color: #e4e6eb; /* Light gray for others */
+    color: #333;
+    border-bottom-left-radius: 4px; /* Slightly different corner for others' messages */
+}
+
+.event-message {
+    text-align: center;
+    font-style: italic;
+    color: #666;
+    margin: 10px auto;
+    width: 100%;
+}
+
+
+/* --- Message Input Form (Refactored) --- */
+#message-input-wrapper {
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    background-color: #ffffff;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#messageForm {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+}
+
+#messageInput {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px; /* Rounded input field */
+}
+
+#messageForm button {
+    width: 80px;
+    padding: 10px;
+    border: none;
+    border-radius: 20px; /* Rounded button */
+    background-color: #1877f2;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Mobile Responsiveness: Hide sidebar on small screens initially */
+@media (max-width: 768px) {
+    #sidebar {
+        width: 100%;
+        position: absolute;
+        height: calc(100% - 50px); /* Adjust height for navbar */
+        z-index: 20;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    /* A class your JS will toggle to show the sidebar */
+    #sidebar.show-mobile {
+        transform: translateX(0);
+    }
+}
